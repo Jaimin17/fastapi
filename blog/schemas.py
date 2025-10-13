@@ -1,17 +1,31 @@
+from typing import List
+
 from pydantic import BaseModel
-
-
-class BlogCreate(BaseModel):
-    title: str
-    body: str
-
-class ShowBlog(BaseModel):
-    body: str
-
-    class Config():
-        orm_mode = True
 
 class Users(BaseModel):
     name: str
     email: str
     password: str
+
+class BlogCreate(BaseModel):
+    title: str
+    body: str
+
+class ViewBlog(BaseModel):
+    title: str
+    body: str
+
+
+class ShowUser(BaseModel):
+    name: str
+    email: str
+    blogs: List[ViewBlog]
+
+
+class ShowBlog(BaseModel):
+    title: str
+    body: str
+    creator: ShowUser
+
+    class Config():
+        orm_mode = True
