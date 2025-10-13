@@ -1,14 +1,13 @@
 import uuid
-from typing import Annotated
-
+from typing import Annotated, List
 from fastapi import FastAPI, status, Response, HTTPException
 from fastapi.params import Depends
 from sqlmodel import Session
 from collections.abc import Generator
-
-from blog.schemas import BlogCreate
+from blog.schemas import BlogCreate, ShowBlog, Users
 from .database import init_db, engine
-from .models import Blog
+from .models import Blog, User
+from .hashing import Hash
 
 init_db(Session)
 
@@ -28,11 +27,11 @@ def create(request: BlogCreate, session: SessionDep):
     session.refresh(new_blog)
     return new_blog
 
-@app.get("/blogs")
+@app.get("/blogs", response_model=List[ShowBlog])
 def all_blogs(session: SessionDep):
     return session.query(Blog).all()
 
-@app.get("/blog/{id}", status_code=status.HTTP_200_OK)
+@app.get("/blog/{id}", status_code=status.HTTP_200_OK, response_model=ShowBlog)
 def blog_by_id(id: str, response: Response,  session: SessionDep):
     blog = session.query(Blog).filter(Blog.id == id).first()
     if not blog:
@@ -58,3 +57,12 @@ def delete_blog_by_id(id: str, session: SessionDep):
     blog.delete(synchronize_session=False)
     session.commit()
     return "Deleted"
+
+@app.post("/user")
+def create_user(request: Users, session: SessionDep):
+    hashedPassword = Hash.bcrypt_hash(request.password)
+    new_user = User(email = request.email, name = request.name, password = hashedPassword)
+    session.add(new_user)
+    session.commit()
+    session.refresh(new_user)
+    return new_user
