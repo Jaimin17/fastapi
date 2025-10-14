@@ -1,5 +1,6 @@
 fastapi
 uvicorn
 sqlmodel
-passlib
+pwdlib[argon2]
 bcrypt
+pyjwt

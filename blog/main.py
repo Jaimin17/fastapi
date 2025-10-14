@@ -8,7 +8,7 @@ from blog.schemas import BlogCreate, ShowBlog, Users, ShowUser
 from .database import init_db, engine, SessionDep
 from .models import Blog, User
 from .hashing import Hash
-from .routers import blog, user
+from .routers import blog, user, authentication
 
 init_db(Session)
 
@@ -20,6 +20,7 @@ init_db(Session)
 
 app = FastAPI()
 
+app.include_router(authentication.router)
 app.include_router(blog.router)
 app.include_router(user.router)
 
