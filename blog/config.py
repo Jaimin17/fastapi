@@ -94,7 +94,7 @@ class Settings(BaseSettings):
     POSTGRES_SERVER: str = "localhost"
     POSTGRES_PORT: int = 5432
     POSTGRES_USER: str = "postgres"
-    POSTGRES_PASSWORD: str = "post"
+    POSTGRES_PASSWORD: str = "vedu"
     POSTGRES_DB: str = "fastapi"
 
     @property

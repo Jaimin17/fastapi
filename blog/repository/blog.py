@@ -15,7 +15,7 @@ def show_blog_by_id(id: str, session: Session):
     return blog
 
 def create_blog(request: BlogCreate, session: Session):
-    new_blog = Blog(title=request.title, body=request.body, user_id="9eedf5d1-af63-47e6-be97-c5174660a3f7")
+    new_blog = Blog(title=request.title, body=request.body, user_id="631a2c6d-a2c9-40ed-91bf-bb6a3114faf8")
     session.add(new_blog)
     session.commit()
     session.refresh(new_blog)

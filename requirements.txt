@@ -4,3 +4,4 @@ sqlmodel
 pwdlib[argon2]
 bcrypt
 pyjwt
+python-multipart

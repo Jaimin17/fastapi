@@ -1,4 +1,9 @@
+from typing import Annotated
+
 from fastapi import APIRouter, HTTPException, status
+from fastapi.params import Depends
+from fastapi.security import OAuth2PasswordRequestForm
+
 from ..database import SessionDep
 from ..models import User
 from ..schemas import Login, Token
@@ -10,7 +15,7 @@ router = APIRouter(
 )
 
 @router.post("/login")
-def login(request: Login, session: SessionDep):
+def login(request: Annotated[OAuth2PasswordRequestForm, Depends()], session: SessionDep):
     user = session.query(User).filter(User.email == request.username).first()
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f'Invalid Credential.')

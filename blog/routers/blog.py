@@ -1,8 +1,9 @@
-from typing import List
-from ..schemas import ShowBlog, BlogCreate
+from typing import List, Annotated
+from ..schemas import ShowBlog, BlogCreate, Users
 from ..database import SessionDep
 from ..models import Blog
-from fastapi import APIRouter, status, Response, HTTPException
+from fastapi import APIRouter, status, Response, HTTPException, Depends
+from ..oauth2 import get_current_user
 from ..repository import blog
 
 router = APIRouter(
@@ -11,7 +12,7 @@ router = APIRouter(
 )
 
 @router.get("/", response_model=List[ShowBlog])
-def all_blogs(session: SessionDep):
+def all_blogs(session: SessionDep, current_user: Annotated[Users, Depends(get_current_user)]):
     return blog.show_all_blogs(session)
 
 @router.get("/{id}", status_code=status.HTTP_200_OK, response_model=ShowBlog)
